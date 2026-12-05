@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AccessFix</string>
+    <string name="channel_service">Trạng thái chạy nền</string>
+    <string name="notif_title">AccessFix đang bật vượt chặn</string>
+    <string name="notif_text">Nhấn để mở, hoặc tắt khi không dùng nữa.</string>
+    <string name="action_stop">Tắt</string>
+
+    <string name="switch_label">Bật vượt chặn</string>
+    <string name="status_on">Đang bật vượt chặn</string>
+    <string name="status_starting">Đang bật…</string>
+    <string name="status_off">Đang tắt</string>
+    <string name="status_detail_off">Bật khi cần vào trang bị chặn, dùng xong thì tắt đi.</string>
+    <string name="status_detail_on">Chế độ chẻ %1$s • đã chẻ %2$d kết nối • gần nhất: %3$s</string>
+    <string name="status_error">Không bật được: %1$s</string>
+    <string name="error_vpn_refused">Hệ thống từ chối bật VPN (có ứng dụng VPN khác đang chạy?)</string>
+    <string name="error_tunnel_start">Bộ chuyển lưu lượng không khởi động được.</string>
+
+    <string name="stat_total">Kết nối đã xử lý</string>
+    <string name="stat_split">Đã chẻ gói</string>
+    <string name="stat_active">Đang mở</string>
+    <string name="stat_udp">Gói nhanh đã chặn</string>
+
+    <string name="label_mode">Chế độ chẻ gói</string>
+    <string name="mode_3">Chế độ 3: cắt byte đầu + cắt giữa tên trang (mặc định, tốt nhất)</string>
+    <string name="mode_2">Chế độ 2: chỉ cắt byte đầu</string>
+    <string name="mode_4">Chế độ 4: cắt ngay trước tên trang</string>
+
+    <string name="label_add">Thêm trang cần vượt chặn</string>
+    <string name="hint_domain">ten-trang.com hoặc dán cả đường link</string>
+    <string name="btn_add">+ Thêm</string>
+    <string name="label_domains">Danh sách trang</string>
+    <string name="empty_domains">Chưa có trang nào. Thêm tên trang ở trên, ví dụ reddit.com.</string>
+    <string name="btn_test">Kiểm tra</string>
+    <string name="btn_delete">Xoá</string>
+    <string name="btn_apps">Ứng dụng đi thẳng (ngân hàng…)</string>
+    <string name="group_custom">Tùy chỉnh</string>
+
+    <string name="title_apps_bypass">Ứng dụng đi thẳng</string>
+    <string name="apps_hint">Chọn ứng dụng sẽ đi thẳng, không qua AccessFix. Nên chọn các app ngân hàng.</string>
+    <string name="apps_restart_hint">Tắt rồi bật lại AccessFix để áp dụng thay đổi.</string>
+    <string name="apps_loading">Đang đọc danh sách ứng dụng…</string>
+    <string name="apps_empty">Không đọc được danh sách ứng dụng.</string>
+
+    <string name="msg_invalid_domain">Tên trang không hợp lệ. Ví dụ: reddit.com</string>
+    <string name="msg_domain_exists">Trang này đã có trong danh sách.</string>
+    <string name="msg_added">Đã thêm %1$s</string>
+    <string name="msg_preset_added">Đã thêm %1$d tên miền.</string>
+    <string name="msg_preset_exists">Các trang này đã có đủ.</string>
+    <string name="msg_delete_domain">Xoá %1$s khỏi danh sách?</string>
+    <string name="msg_vpn_denied">Bạn đã từ chối quyền VPN nên không bật được.</string>
+    <string name="msg_testing">Đang kiểm tra %1$s…</string>
+    <string name="cancel">Huỷ</string>
+</resources>

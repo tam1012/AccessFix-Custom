@@ -1,8 +1,32 @@
+# Windows - kết quả build
 src/bin/
 src/obj/
 *.pdb
 *.user
 *.vs/
+
+# Windows - cấu hình cá nhân (danh sách trang của từng người dùng, tự tạo khi chạy lần đầu)
+AccessFix.config.json
 AccessFix.proxy-backup.json
 .af_write_test_*.tmp
 _verify_*.png
+
+# Android - công cụ build cục bộ, khoá ký, bộ nhớ đệm, kết quả build
+android/toolchain/
+android/gradle-home/
+android/android-user-home/
+android/keystore/
+android/dist/
+android/local.properties
+android/.gradle/
+android/build/
+android/app/build/
+android/app/.cxx/
+android/tools/selftest/out/
+*.apk
+*.apk.idsig
+
+# IDE
+.idea/
+*.iml
+.vscode/

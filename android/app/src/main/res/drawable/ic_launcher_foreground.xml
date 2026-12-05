@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?> <!-- Lá chắn - biểu tượng của ứng dụng -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#4C8DFF"
+        android:pathData="M54,26 L78,35 V55 C78,68 68,78 54,83 C40,78 30,68 30,55 V35 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M47,55 L52,60 L62,48 L65.5,51.5 L52,67 L43.5,58.5 Z" />
+</vector>

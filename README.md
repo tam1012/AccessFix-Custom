@@ -1,56 +1,96 @@
-# AccessFix v2.0 (Custom GUI Edition)
+# AccessFix
 
-Công cụ vượt chặn nhà mạng nhẹ gọn trên Windows cho các trang web bị chặn theo tên miền (LinkedIn, Quora, Medium, Reddit, BBC...) và Steam / Game — đóng gói thành **1 file chạy `AccessFix.exe` duy nhất**, mở dùng ngay và mang sang bất kỳ máy Windows 10/11 nào không cần cài đặt thêm phần mềm phụ trợ.
+**Tiếng Việt** | [English](README.en.md)
 
----
+AccessFix giúp vào các trang web bị nhà mạng chặn theo tên miền (LinkedIn, Quora, Medium, Reddit, BBC…) **mà không cần VPN**: không đổi IP, không gửi lưu lượng đi máy chủ nào, các trang khác giữ nguyên tốc độ.
 
-## Điểm nổi bật & Tối ưu so với bản `.cmd` gốc
+| | Windows | Android |
+|---|---|---|
+| Yêu cầu | Windows 10/11, chạy file `.exe`, không cần cài thêm | Android 10 trở lên |
+| Tải về | `AccessFix.exe` trong [Releases](https://github.com/tam1012/AccessFix-Custom/releases) | `AccessFix-Android.apk` trong [Releases](https://github.com/tam1012/AccessFix-Custom/releases) |
+| Cách dùng | Công tắc bật/tắt, thu nhỏ xuống khay hệ thống | Công tắc bật/tắt, chạy nền kèm thông báo |
 
-1. **Độc lập hoàn toàn (Portable 1 file `.exe` ~70 KB):**
-   - Chạy trên nền `.NET Framework 4.x` có sẵn mặc định trong mọi máy Windows 10 và Windows 11.
-   - Chép `AccessFix.exe` (kèm `AccessFix.config.json` nếu muốn mang theo danh sách tên miền đã thêm) sang máy khác là bấm chạy ngay.
-2. **Không đòi quyền Administrator, không đổi DNS máy, không chiếm cổng `443`:**
-   - Tự phân giải IP sạch ngầm qua kênh mã hóa HTTPS trực tiếp tới Cloudflare (`1.1.1.1`) và Google (`8.8.8.8`).
-   - Chỉ mở trạm trung chuyển nội bộ ở cổng `127.0.0.1:18080` kèm bộ lọc PAC: **chỉ đúng các tên miền được bật mới đi qua bộ chẻ gói SNI**, mọi trang web khác (ngân hàng, YouTube, công việc, server local `:443`) đều đi thẳng tốc độ gốc, không đổi IP sang nước ngoài.
-3. **Tự chuyển đổi IP dự phòng (Multi-IP Failover):**
-   - Tự động thử nhiều địa chỉ IP của tên miền với thời gian chờ ngắn (3.2 giây/IP), đẩy IP sống nhanh nhất lên đầu và loại bỏ IP chết — khắc phục lỗi treo 15 giây ở bản `.cmd` cũ.
-4. **Quản lý tên miền trực tiếp trên giao diện (Ăn ngay không cần khởi động lại trình duyệt):**
-   - Hỗ trợ gõ tên miền (`bbc.com`) hoặc dán nguyên đường link (`https://www.linkedin.com/in/...` -> tự lọc gọn thành `linkedin.com`, áp dụng cho cả `*.linkedin.com`).
-   - Có dải nút **Thêm nhanh đủ CDN** (`+ LinkedIn`, `+ Quora`, `+ Medium`, `+ Reddit`, `+ BBC`, `+ Telegram Web`, `+ Discord`) để không bị lỗi vào được chữ nhưng mất ảnh/giao diện.
-   - Có nút **Kiểm tra vượt chặn** đo trực tiếp thời gian bắt tay TLS cắt gói SNI ngay trên bảng.
-5. **An toàn chống lỗi mất mạng:**
-   - Tự động trả cài đặt mạng trình duyệt về mặc định ngay khi bấm **Tắt**, khi thoát ứng dụng, khi tắt máy Windows, hoặc tự dọn sạch ở lần mở tiếp theo nếu máy bị sập nguồn đột ngột.
+> **Miễn trừ trách nhiệm:** công cụ chỉ xử lý lưu lượng ngay trên máy của bạn. Bạn chịu trách nhiệm tuân theo pháp luật và quy định tại địa phương khi sử dụng.
 
----
+## Cách hoạt động
 
-## Cách sử dụng
+Nhà mạng chặn theo tên miền bằng cách "đọc" tên trang trong gói bắt tay của kết nối mã hóa (TLS). AccessFix làm ba việc:
+
+1. **Hỏi địa chỉ IP của trang qua đường mã hóa** (DNS-over-HTTPS tới Cloudflare và Google) để tránh bị chỉ dẫn sai, rồi thử lần lượt từng IP cho tới khi nối được.
+2. **Chỉ với các trang trong danh sách**, gói bắt tay được **chẻ thành nhiều mảnh** gửi riêng nhau, để bộ lọc không ghép được tên trang. Mọi trang và ứng dụng khác đi thẳng, không bị ảnh hưởng.
+3. Trên **Android**, ứng dụng mượn chế độ VPN của hệ thống để bắt lưu lượng và xử lý tại máy. Nó không mã hóa, không đổi IP, không gửi dữ liệu đi đâu.
+
+## Windows
+
+### Cách sử dụng
 
 1. Mở **`AccessFix.exe`**.
-2. Mặc định công cụ tự bật vượt chặn ngay với bộ tên miền cấu hình sẵn (LinkedIn, Quora, Steam & Game). Có thể bấm nút lớn **TẮT VƯỢT CHẶN / BẬT VƯỢT CHẶN** bất kỳ lúc nào.
-3. Muốn thêm trang mới: gõ tên miền hoặc dán link vào ô nhập rồi bấm **`+ Thêm tên miền`** (hoặc nhấn `Enter`).
-4. Khi đang dùng, giữ ứng dụng chạy hoặc bấm **`Ẩn xuống khay`** (biểu tượng chiếc khiên màu xanh ở góc đồng hồ).
+2. Công tắc lớn **TẮT VƯỢT CHẶN / BẮT VƯỢT CHẶN** để bật hoặc tắt bất cứ lúc nào.
+3. Thêm trang mới: gõ tên miền (`reddit.com`) hoặc dán nguyên đường link, rồi bấm **+ Thêm tên miền** (hoặc nhấn `Enter`). Có nút thêm nhanh cho LinkedIn, Quora, Medium, Reddit, BBC, Telegram, Discord.
+4. Nút **Kiểm tra vượt chặn** đo thử từng trang ngay trên bảng.
+5. Khi đang dùng, giữ ứng dụng chạy hoặc bấm **Ẩn xuống khay**.
 
-### Tham số dòng lệnh hỗ trợ
-- `AccessFix.exe --minimized` : Khởi động ẩn dưới khay đồng hồ và bật vượt chặn ngay (dùng khi khởi động cùng Windows).
-- `AccessFix.exe --reset` : Khôi phục cài đặt proxy của Windows về mặc định rồi thoát ngay.
+Cài đặt mạng của trình duyệt tự trở về mặc định khi bạn bấm **Tắt**, khi thoát ứng dụng hoặc khi tắt máy. Không cần quyền Administrator, không đổi DNS của máy.
 
----
+Tham số dòng lệnh:
 
-## Cách tự biên dịch lại từ mã nguồn (không cần cài Visual Studio)
+- `AccessFix.exe --minimized` — khởi động ẩn dưới khay và bật vượt chặn ngay.
+- `AccessFix.exe --reset` — khôi phục cài đặt proxy của Windows về mặc định rồi thoát.
 
-Trên bất kỳ máy Windows 10/11 nào, chỉ cần bấm đúp vào file **`build.bat`** (sử dụng trình biên dịch `csc.exe` có sẵn trong Windows) — file `AccessFix.exe` sẽ được tạo lại trong vài giây.
+### Biên dịch
 
-Hoặc nếu máy có `.NET SDK`:
+Nhấp đúp **`build.bat`** (dùng trình biên dịch C# có sẵn trên Windows 10/11), hoặc dùng .NET SDK:
+
 ```powershell
 dotnet build src/AccessFix.csproj -c Release
 ```
 
----
+## Android
+
+### Cài đặt
+
+Tải `AccessFix-Android.apk` trong [Releases](https://github.com/tam1012/AccessFix-Custom/releases), mở file để cài. Android có thể hỏi cho phép cài từ nguồn không rõ: chọn cho phép.
+
+### Cách sử dụng
+
+1. Nếu đang chạy một ứng dụng VPN khác, hãy tắt nó: Android chỉ cho một ứng dụng dùng chỗ VPN tại một thời điểm.
+2. Mở **AccessFix**, gạt công tắc **Bật vượt chặn**, đồng ý hộp hỏi quyền kết nối VPN. Thanh trạng thái sẽ hiện biểu tượng VPN.
+3. Mở trình duyệt và vào trang bị chặn. Chỉ các trang trong danh sách mới đi qua bộ chẻ gói; mọi thứ khác đi thẳng.
+4. **Ứng dụng đi thẳng (ngân hàng…)**: chọn các ứng dụng không muốn đưa qua AccessFix. Tắt rồi bật lại AccessFix để áp dụng.
+5. Nút **Kiểm tra** cạnh mỗi trang báo "Vượt chặn OK" kèm thời gian nếu đường đi qua được.
+
+Dùng xong chỉ cần gạt công tắc tắt: ứng dụng dừng hẳn và hệ thống trở về như cũ.
+
+Chế độ chẻ gói: để **chế độ 3** (mặc định). Nếu một trang không vào được, thử chế độ 2 hoặc 4 rồi bấm **Kiểm tra** lại.
+
+Gói "nhanh" của trình duyệt (QUIC, UDP cổng 443) bị chặn khi AccessFix đang bật để trình duyệt dùng đường TCP, nơi bộ chẻ gói phát huy tác dụng. Vì vậy một số ứng dụng có thể chậm hơn ở lần kết nối đầu tiên.
+
+### Biên dịch
+
+- **Android Studio:** mở thư mục `android`, chọn *Build > Build APK(s)*. Bản này được ký tạm bằng khoá debug, cài được nhưng không phải bản phát hành.
+- **Dòng lệnh:** cần JDK 17+, Android SDK (bao gồm NDK 28.2.13676358) và Gradle 9.6+:
+
+  ```bash
+  cd android
+  gradle assembleRelease
+  ```
+
+- **Trên Windows:** nhấp đúp `android\build.bat` nếu đã có thư mục `toolchain\` (JDK, Android SDK và Gradle) nằm cạnh file đó. Kết quả ở `android\dist\AccessFix-Android.apk`.
+- **Ký bằng khoá riêng:** tạo file `android\keystore\keystore.properties` với các khoá `storeFile`, `storePassword`, `keyAlias`, `keyPassword`. Khi có file này, bản phát hành sẽ được ký bằng khoá của bạn.
 
 ## Cấu trúc thư mục
 
-- `AccessFix.exe` — File chạy chính thức (Portable).
-- `AccessFix.config.json` — File lưu danh sách tên miền và tùy chọn (tự tạo khi chạy lần đầu).
-- `build.bat` — Script biên dịch lại `.exe` trên mọi máy Windows không cần cài thêm SDK.
-- `src/` — Toàn bộ mã nguồn C# sạch của giao diện và lõi `SplitProxyEngine`.
-- `AccessFix-Custom.zip` — Bản script `.cmd` gốc lưu trữ để đối chiếu.
+```
+AccessFix.exe            Ứng dụng Windows (chạy ngay, không cần cài)
+build.bat                Biên dịch lại bản Windows
+src/                     Mã nguồn Windows (C#)
+android/                 Ứng dụng Android
+  app/                   Mã nguồn Java, tài nguyên giao diện và thư viện native
+  build.bat              Biên dịch bản Android
+  tools/selftest/        Công cụ thử lõi xử lý ngay trên máy tính
+```
+
+## Giấy phép và ghi nhận
+
+- Mã nguồn AccessFix phát hành theo giấy phép [MIT](LICENSE).
+- Bản Android dùng thư viện [hev-socks5-tunnel](https://github.com/heiher/hev-socks5-tunnel) (v2.20.0) và các thư viện đi kèm, giấy phép MIT.
